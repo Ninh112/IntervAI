@@ -1,1 +1,0 @@
-{"version":3,"file":"QuestionModel.d.ts","sourceRoot":"","sources":["../../src/models/QuestionModel.ts"],"names":[],"mappings":"AAAA,OAAO,QAAQ,EAAE,EAAU,QAAQ,EAAE,MAAM,UAAU,CAAC;AAEtD,MAAM,WAAW,SAAU,SAAQ,QAAQ;IACzC,MAAM,EAAE,QAAQ,CAAC,KAAK,CAAC,QAAQ,CAAC;IAChC,aAAa,EAAE,MAAM,CAAC;IACtB,QAAQ,EAAE,WAAW,GAAG,YAAY,GAAG,eAAe,CAAC;IACvD,iBAAiB,EAAE,MAAM,EAAE,CAAC;CAC7B"}

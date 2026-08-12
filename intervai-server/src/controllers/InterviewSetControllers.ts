@@ -1,11 +1,9 @@
 import type { Request, Response } from 'express';
-import OpenAI from 'openai';
 import crypto from 'crypto';
 import InterviewSet from '../models/InterviewSetsModel.js';
 import Question from '../models/QuestionModel.js';
 import { redis } from '../config/redis.js';
-
-const openai = new OpenAI({ apiKey: process.env.OPENAI_API_KEY });
+import { AI_CHAT_MODEL, openai } from '../config/openai.js';
 
 // Hàm băm JD để tạo key cho Redis (tránh key quá dài)
 const generateHash = (text: string) => crypto.createHash('md5').update(text).digest('hex');
@@ -56,7 +54,7 @@ export const generateSetFromJD = async (req: Request, res: Response): Promise<vo
 
       // Gọi GPT-4o-mini (nhanh, rẻ và đủ thông minh cho tác vụ này)
       const aiResponse = await openai.chat.completions.create({
-        model: "gpt-4o-mini",
+        model: AI_CHAT_MODEL,
         messages: [{ role: "user", content: prompt }],
         response_format: { type: "json_object" } // Ép model trả về JSON object
       });
